@@ -166,10 +166,10 @@ public class OrganizationService {
             CreateOrganizationAdminRequest request,
             String actorEmail) {
         Organization organization = findOrganization(organizationId);
-        UserResponse created = userService.createActiveEmployerAdmin(
+        UserResponse created = userService.createPendingUser(
                 new CreatePendingUserCommand(request.fullName(), request.email()),
-                organizationId,
-                request.password());
+                UserRole.EMPLOYER_ADMIN,
+                organizationId);
         events.publish(new BusinessEvent(actorEmail, "EMPLOYER_ADMIN_ASSIGNED", "ORGANIZATION",
                 organizationId, "Employer admin assigned to " + organization.getLegalName(), null, null, null));
         return created;
